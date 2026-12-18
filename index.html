@@ -4,151 +4,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PORTAL KEUANGAN</title>
+<title>Portal Keuangan Eksekutif</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
-header{background:#102b50;color:white;padding:24px 20px}
-header h2{margin:0}
-header p{color:#cbd5e1}
-main{padding:20px;max-width:700px;margin:auto}
-.card{background:white;padding:20px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0000000c}
-input,button,select{width:100%;padding:14px;margin:8px 0;border-radius:9px;border:1px solid #cbd5e1;font-size:16px}
-button{background:#1558a5;color:white;border:0;font-weight:bold}
-button.secondary{background:#e8eef7;color:#173b68}
-.balance{background:linear-gradient(135deg,#102b50,#2473ba);color:white}
-.balance h1{font-size:30px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu button{padding:18px 8px}
-.hidden{display:none}
-small{color:#64748b}
-table{width:100%;font-size:13px;border-collapse:collapse}
-td{padding:12px 4px;border-bottom:1px solid #eee}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#edf2fc,#f1f4fa,#e2f9ed);
+  color: #172033;
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(20,35,60,.08);
+}
+
+.login {
+  padding: 95px 8% 140px;
+  text-align: center;
+}
+
+.logo {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 38px;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#10182e,#344157);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 53px;
+  box-shadow: 0 15px 30px #15203925;
+}
+
+h1 {
+  font-size: 38px;
+  margin: 0 0 16px;
+  font-weight: 750;
+}
+
+.subtitle {
+  color: #718096;
+  font-size: 23px;
+  margin-bottom: 55px;
+}
+
+form {
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 28px 0 13px;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e1e6ee;
+  border-radius: 18px;
+  background: #f7f8fa;
+  padding: 0 20px;
+}
+
+.input-box span {
+  color: #718096;
+  font-size: 23px;
+}
+
+input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  padding: 23px 15px;
+  font-size: 18px;
+  color: #172033;
+}
+
+input::placeholder {
+  color: #a5a5a5;
+}
+
+button {
+  width: 100%;
+  margin-top: 32px;
+  padding: 23px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(110deg,#111a30,#344157);
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.message {
+  margin-top: 18px;
+  color: #b45309;
+  font-size: 14px;
+  text-align: center;
+}
+
+footer {
+  background: #f7f8fa;
+  border-top: 2px solid #e6eaf0;
+  padding: 40px 15px;
+  text-align: center;
+  color: #718096;
+  line-height: 2;
+  font-size: 17px;
+}
+
+footer strong {
+  display: block;
+  color: #172033;
+  font-size: 19px;
+}
+
+@media(max-width:480px) {
+  body { padding: 0; }
+  .container {
+    min-height: calc(100vh - 20px);
+    border-radius: 0 0 24px 24px;
+  }
+  .login {
+    padding: 75px 8% 100px;
+  }
+  h1 { font-size: 34px; }
+  .subtitle { font-size: 19px; }
+}
 </style>
 </head>
+
 <body>
+<div class="container">
 
-<header>
-<h2>PORTAL KEUANGAN</h2>
-<p>Dashboard Pengelolaan Keuangan</p>
-</header>
+<section class="login">
 
-<main>
+<div class="logo">♜</div>
 
-<div class="card" id="login">
-<h2>Selamat Datang</h2>
-<p>Silakan masuk ke portal demo Anda.</p>
-<input id="username" placeholder="Username">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">MASUK</button>
-<small>Demo: username demo, password 123456</small>
+<h1>Selamat Datang</h1>
+<div class="subtitle">
+Masuk ke Portal Keuangan Anda
 </div>
 
-<div id="dashboard" class="hidden">
+<form id="loginForm">
 
-<div class="card balance">
-<p>Total Saldo (Simulasi)</p>
-<h1 id="saldo">Rp 25.000.000</h1>
-<small style="color:white">PORTAL KEUANGAN - DEMO</small>
-</div>
-
-<div class="card">
-<h3>Menu Utama</h3>
-<div class="menu">
-<button onclick="show('transfer')">Transfer</button>
-<button onclick="show('riwayat')">Riwayat</button>
-<button onclick="show('profil')">Profil</button>
-<button onclick="show('dashboardHome')">Dashboard</button>
-</div>
+<label>ID Pengguna</label>
+<div class="input-box">
+<span>♙</span>
+<input
+  type="text"
+  id="userId"
+  placeholder="Masukkan ID Pengguna"
+  autocomplete="username"
+  required>
 </div>
 
-<div id="dashboardHome" class="card">
-<h3>Informasi Keuangan</h3>
-<p>Selamat datang di dashboard keuangan Anda.</p>
-<p>Status: Aktif (Demo)</p>
+<label>Kata Sandi</label>
+<div class="input-box">
+<span>🔒</span>
+<input
+  type="password"
+  id="password"
+  placeholder="Masukkan kata sandi"
+  autocomplete="current-password"
+  required>
 </div>
 
-<div id="transfer" class="card hidden">
-<h3>Transfer Simulasi</h3>
-<input id="rekening" placeholder="Nomor rekening tujuan">
-<input id="nama" placeholder="Nama penerima">
-<input id="jumlah" type="number" placeholder="Jumlah transfer (Rp)">
-<button onclick="transfer()">LANJUTKAN SIMULASI</button>
-<button class="secondary" onclick="show('dashboardHome')">Kembali</button>
-</div>
+<button type="submit">
+↪ Masuk ke Dashboard
+</button>
 
-<div id="riwayat" class="card hidden">
-<h3>Riwayat Transaksi</h3>
-<table id="daftar">
-<tr><td>Belum ada transaksi.</td></tr>
-</table>
-<button class="secondary" onclick="show('dashboardHome')">Kembali</button>
-</div>
+<div class="message" id="message"></div>
 
-<div id="profil" class="card hidden">
-<h3>Profil Pengguna</h3>
-<p>Username: demo</p>
-<p>Jenis akun: Pengguna Demo</p>
-<button class="secondary" onclick="show('dashboardHome')">Kembali</button>
-</div>
+</form>
+</section>
 
-<div class="card">
-<button onclick="logout()" style="background:#b42318">KELUAR</button>
-</div>
+<footer>
+<strong>Portal Keuangan Eksekutif</strong>
+© 2026 Portal Keuangan. Semua hak dilindungi.
+<br>
+Sistem informasi keuangan digital
+</footer>
 
 </div>
-</main>
 
 <script>
-let saldo=25000000;
-
-function login(){
-let u=document.getElementById('username').value;
-let p=document.getElementById('password').value;
-if(u==='demo' && p==='123456'){
-document.getElementById('login').classList.add('hidden');
-document.getElementById('dashboard').classList.remove('hidden');
-}else{
-alert('Username atau password salah');
-}
-}
-
-function show(id){
-['transfer','riwayat','profil','dashboardHome'].forEach(x=>{
-document.getElementById(x).classList.add('hidden');
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("message").textContent =
+  "Sistem autentikasi belum terhubung. Silakan hubungkan layanan login terlebih dahulu.";
 });
-document.getElementById(id).classList.remove('hidden');
-}
-
-function transfer(){
-let n=document.getElementById('nama').value;
-let r=document.getElementById('rekening').value;
-let j=Number(document.getElementById('jumlah').value);
-if(!n||!r||!j||j<=0){
-alert('Lengkapi semua data.');
-return;
-}
-if(j>saldo){
-alert('Saldo simulasi tidak mencukupi.');
-return;
-}
-if(!confirm('Jalankan simulasi transfer Rp '+j.toLocaleString('id-ID')+'?'))return;
-saldo-=j;
-document.getElementById('saldo').innerText='Rp '+saldo.toLocaleString('id-ID');
-let tr=document.createElement('tr');
-tr.innerHTML='<td>Transfer simulasi ke '+n+'<br><small>'+new Date().toLocaleString('id-ID')+'</small></td><td>Rp '+j.toLocaleString('id-ID')+'</td>';
-document.getElementById('daftar').appendChild(tr);
-alert('Simulasi berhasil. Tidak ada uang sungguhan yang dikirim.');
-document.getElementById('nama').value='';
-document.getElementById('rekening').value='';
-document.getElementById('jumlah').value='';
-show('dashboardHome');
-}
-
-function logout(){
-document.getElementById('dashboard').classList.add('hidden');
-document.getElementById('login').classList.remove('hidden');
-}
 </script>
+
 </body>
 </html>
